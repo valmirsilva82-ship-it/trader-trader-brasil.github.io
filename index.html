@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Decifrando os 13 Candlesticks — A Bíblia do Price Action para o Mini Índice. 9 anos de pesquisa. Engenharia + Psicologia. Dados reais 2023–2026.">
+<meta name="keywords" content="candlestick, price action, mini índice, trading, análise técnica, WIN, day trade">
+<meta property="og:title" content="Decifrando os 13 Candlesticks — Valmir F. Silva">
+<meta property="og:description" content="A Bíblia do Price Action para o Mini Índice. 9 anos de pesquisa. Método completo.">
+<title>Decifrando os 13 Candlesticks — Valmir F. Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#FFD700;--neon:#00FF88;--cyan:#00CCFF;--red:#FF3366;--bg:#05050D}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#F0F0F0;font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(255,215,0,0.05) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 110%,rgba(0,204,255,0.04) 0%,transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 40px;background:rgba(5,5,13,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,215,0,0.15);display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:3px}
+.nav-cta{background:var(--gold);color:#050510;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:9px 22px;text-decoration:none;border-radius:2px;transition:all .3s}
+.nav-cta:hover{background:#FFF5AA;transform:translateY(-1px);box-shadow:0 8px 30px rgba(255,215,0,0.3)}
+section{position:relative;z-index:1}
+.inner{max-width:800px;margin:0 auto;padding:0 40px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:20px}
+.gold{background:linear-gradient(135deg,#FFD700,#FFF8DC,#DAA520);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.green{background:linear-gradient(135deg,#00FF88,#80FFBB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.red{color:var(--red)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;background:linear-gradient(180deg,#06060F 0%,#080814 60%,#050510 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,215,0,0.07) 0%,transparent 65%)}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;border:1px solid rgba(255,215,0,0.3);padding:7px 22px;background:rgba(255,215,0,0.07);margin-bottom:32px;display:inline-block}
+.hero-num{font-family:'Playfair Display',serif;font-size:clamp(80px,16vw,150px);font-weight:900;line-height:0.85;color:rgba(255,215,0,0.15);letter-spacing:-8px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,78px);font-weight:900;line-height:0.9;letter-spacing:-2px;background:linear-gradient(135deg,#FFD700,#FFF8DC,#DAA520);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(255,215,0,0.3));margin-bottom:8px}
+.hero-sub{font-size:13px;letter-spacing:5px;color:rgba(200,200,220,0.55);text-transform:uppercase;margin-bottom:20px;font-family:'JetBrains Mono',monospace}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2vw,22px);font-style:italic;color:var(--cyan);margin-bottom:44px;max-width:600px}
+.candles{display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:24px 0 36px;height:64px}
+.c-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wick{width:1.5px}.cbody{width:10px;border-radius:1px}
+.price-box{background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.3);padding:30px 44px;margin-bottom:26px;position:relative;overflow:hidden;max-width:480px;width:100%}
+.price-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.price-from{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(200,200,200,0.4);letter-spacing:2px;text-decoration:line-through;margin-bottom:4px}
+.price-main{font-family:'Playfair Display',serif;font-size:58px;font-weight:900;color:var(--gold);line-height:1}
+.price-inst{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,215,0,0.55);letter-spacing:1px;margin-top:6px}
+.price-guar{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--neon);letter-spacing:2px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06)}
+.cta-btn{display:block;background:linear-gradient(135deg,#FFD700,#FFAA00);color:#050510;font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:22px 44px;text-decoration:none;border-radius:2px;transition:all .3s;width:100%;max-width:480px;text-align:center;box-shadow:0 0 60px rgba(255,215,0,0.2)}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 60px rgba(255,215,0,0.35);background:linear-gradient(135deg,#FFF5AA,#FFD700)}
+.cta-note{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:3px;margin-top:12px;text-align:center}
+.pain{background:linear-gradient(180deg,#050510 0%,#080814 100%);padding:90px 0;border-top:1px solid rgba(255,255,255,0.05)}
+.pain-list{list-style:none;margin:28px 0}
+.pain-list li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:16px;color:rgba(200,200,220,0.7);display:flex;align-items:flex-start;gap:14px}
+.pain-list li::before{content:'✗';color:var(--red);font-size:18px;flex-shrink:0;margin-top:1px}
+.pain-list li strong{color:#F0F0F0}
+.insight{background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.15);padding:22px 26px;margin-top:28px}
+.insight q{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:rgba(240,240,255,0.8);line-height:1.6;quotes:none}
+.insight cite{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:3px;display:block;margin-top:12px}
+.author-section{background:linear-gradient(135deg,rgba(255,215,0,0.03),rgba(0,204,255,0.02));padding:90px 0;border-top:1px solid rgba(255,215,0,0.08)}
+.author-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,215,0,0.18);padding:40px;position:relative;overflow:hidden}
+.author-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.author-name{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;color:var(--gold)}
+.author-role{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:rgba(200,200,200,0.4);text-transform:uppercase;margin-bottom:16px}
+.author-bio{font-size:15px;color:rgba(200,200,220,0.65);line-height:1.85;margin-bottom:24px}
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cred{padding:13px 16px;border:1px solid rgba(255,255,255,0.05);border-left:2px solid var(--gold);font-size:13px;color:rgba(200,200,220,0.6)}
+.cred strong{display:block;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:3px}
+.content-section{background:#060610;padding:90px 0;border-top:1px solid rgba(255,255,255,0.04)}
+.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:36px 0}
+.ccard{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);padding:26px;position:relative;overflow:hidden}
+.ccard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.cc-g::after{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cc-n::after{background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.cc-c::after{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.cc-r::after{background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.ccard-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;opacity:.07;position:absolute;top:8px;right:14px;line-height:1}
+.ccard-icon{font-size:28px;margin-bottom:10px;display:block}
+.ccard-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:#F0F0F0;margin-bottom:7px}
+.ccard-desc{font-size:13px;color:rgba(200,200,220,0.6);line-height:1.7}
+.patterns-section{background:rgba(4,4,14,0.99);padding:90px 0;border-top:1px solid rgba(255,255,255,0.04)}
+.pattern-row{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.04);gap:16px}
+.pn{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gold);opacity:.35;min-width:34px;text-align:right}
+.pi{flex:1}.pname{font-size:16px;font-weight:700;color:#F0F0F0}.pdesc{font-size:12px;color:rgba(200,200,220,0.42)}
+.pbadge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 9px;border-radius:2px;white-space:nowrap}
+.bull{border:1px solid rgba(0,255,136,.35);color:var(--neon);background:rgba(0,255,136,.06)}
+.bear{border:1px solid rgba(255,51,102,.35);color:var(--red);background:rgba(255,51,102,.06)}
+.neut{border:1px solid rgba(255,215,0,.3);color:var(--gold);background:rgba(255,215,0,.06)}
+.ppct{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--neon);min-width:48px;text-align:right}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,215,0,0.03);border-top:1px solid rgba(255,215,0,0.1);border-bottom:1px solid rgba(255,215,0,0.1)}
+.stat{padding:36px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.04)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1;margin-bottom:5px}
+.stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(200,200,220,0.35);text-transform:uppercase}
+.testi-section{background:#08080F;padding:90px 0}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
+.tcard{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);padding:26px;position:relative}
+.tcard::before{content:'"';font-family:'Playfair Display',serif;font-size:64px;color:var(--gold);opacity:.1;position:absolute;top:-10px;left:14px;line-height:1}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.ttext{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(220,220,240,0.75);line-height:1.6;margin-bottom:16px}
+.tauthor{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.trole{font-size:12px;color:rgba(200,200,220,0.35);margin-top:3px}
+.guar-section{background:#06060F;padding:80px 0}
+.guarantee{background:linear-gradient(135deg,rgba(0,255,136,0.05),rgba(0,204,255,0.02));border:1px solid rgba(0,255,136,0.15);padding:50px;text-align:center}
+.guar-icon{font-size:52px;margin-bottom:14px;display:block}
+.guar-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--neon);margin-bottom:12px}
+.guar-text{font-size:16px;color:rgba(200,200,220,0.6);max-width:520px;margin:0 auto;line-height:1.8}
+.faq-section{background:#060610;padding:90px 0;border-top:1px solid rgba(255,255,255,0.04)}
+.faq-item{border-bottom:1px solid rgba(255,255,255,0.05);padding:20px 0}
+.faq-q{font-size:17px;font-weight:700;color:#F0F0F0;margin-bottom:9px;display:flex;gap:12px;align-items:flex-start}
+.faq-q::before{content:'?';color:var(--gold);font-size:18px;flex-shrink:0}
+.faq-a{font-size:15px;color:rgba(200,200,220,0.55);line-height:1.75;padding-left:28px}
+.final-section{background:#06060F;padding:100px 0;text-align:center;border-top:1px solid rgba(255,255,255,0.04)}
+.urgency{display:inline-block;border:1px solid rgba(255,51,102,.3);color:var(--red);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;padding:7px 24px;background:rgba(255,51,102,.05);margin-bottom:30px;text-transform:uppercase}
+.trust-row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:48px}
+.ti{text-align:center;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(200,200,220,0.28);text-transform:uppercase;line-height:1.5}
+.ti span{display:block;font-size:22px;margin-bottom:5px}
+footer{background:#030308;padding:36px 40px;text-align:center;border-top:1px solid rgba(255,255,255,0.04)}
+.ft{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(200,200,220,0.2);letter-spacing:1px;line-height:1.9}
+@media(max-width:600px){nav{padding:12px 20px}.inner{padding:0 20px}.hero{padding:100px 20px 60px}.price-box,.cta-btn{max-width:100%}.stats-row{grid-template-columns:repeat(3,1fr)}.cred-grid,.content-grid,.testi-grid{grid-template-columns:1fr}.author-card,.guarantee{padding:28px 20px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">VALMIR F. SILVA · TRADING</div>
+  <a href="#comprar" class="nav-cta">QUERO O E-BOOK</a>
+</nav>
+<section class="hero" id="inicio">
+  <div class="badge">EDIÇÃO PREMIUM · 2017–2026 · MINI ÍNDICE BRASIL</div>
+  <div class="hero-num">13</div>
+  <h1 class="hero-title">CANDLESTICKS</h1>
+  <p class="hero-sub">A Bíblia do Price Action para o Mini Índice</p>
+  <div class="candles">
+    <div class="c-wrap"><div class="wick" style="height:14px;background:#FF3366"></div><div class="cbody" style="height:22px;background:rgba(255,51,102,0.45);border:1px solid #FF3366"></div><div class="wick" style="height:7px;background:#FF3366"></div></div>
+    <div class="c-wrap"><div class="wick" style="height:9px;background:#FF3366"></div><div class="cbody" style="height:32px;background:rgba(255,51,102,0.5);border:1px solid #FF3366"></div><div class="wick" style="height:5px;background:#FF3366"></div></div>
+    <div class="c-wrap"><div class="wick" style="height:20px;background:#FFD700"></div><div class="cbody" style="height:5px;background:#FFD700;border:1px solid #FFD700"></div><div class="wick" style="height:20px;background:#FFD700"></div></div>
+    <div class="c-wrap"><div class="wick" style="height:8px;background:#00FF88"></div><div class="cbody" style="height:30px;background:rgba(0,255,136,0.4);border:1.5px solid #00FF88"></div><div class="wick" style="height:30px;background:#00FF88"></div></div>
+    <div class="c-wrap"><div class="wick" style="height:6px;background:#00FF88"></div><div class="cbody" style="height:40px;background:rgba(0,255,136,0.5);border:1.5px solid #00FF88"></div><div class="wick" style="height:10px;background:#00FF88"></div></div>
+    <div class="c-wrap"><div class="wick" style="height:6px;background:#FFD700"></div><div class="cbody" style="height:44px;background:rgba(255,215,0,0.38);border:2px solid #FFD700"></div><div class="wick" style="height:8px;background:#FFD700"></div></div>
+  </div>
+  <p class="hero-tagline">"Onde a Engenharia de Precisão, o MBA em Gestão de Projetos e a Psicologia do Comportamento convergem em um único método"</p>
+  <div id="comprar" class="price-box">
+    <div class="price-from">DE R$ 197,00</div>
+    <div class="price-main">R$ 97</div>
+    <div class="price-inst">ou 12x de R$ 9,42 sem juros</div>
+    <div class="price-guar">✓ Garantia 7 dias · Acesso imediato · PDF alta resolução</div>
+  </div>
+  <a href="https://hotm.io/TIlv2xkD" class="cta-btn">✦ QUERO DOMINAR O MERCADO AGORA ✦</a>
+  <p class="cta-note">Pagamento 100% seguro · Hotmart · Pix · Cartão · Boleto</p>
+</section>
+<section class="pain">
+  <div class="inner">
+    <div class="eyebrow">A Realidade do Mercado</div>
+    <h2 class="sec-title"><span class="red">90% dos traders perdem.</span><br>Você sabe por quê?</h2>
+    <p style="font-size:16px;color:rgba(200,200,220,0.6);margin-bottom:28px;">Não é falta de inteligência. Não é falta de capital. É falta de método — e de controle emocional.</p>
+    <ul class="pain-list">
+      <li><strong>Entrou por impulso</strong> e viu o preço ir contra você imediatamente</li>
+      <li><strong>Ignorou o stop loss</strong> achando que "vai voltar" — e perdeu muito mais do que deveria</li>
+      <li><strong>Saiu cedo demais</strong> por medo, e o preço continuou subindo sem você</li>
+      <li><strong>Tentou recuperar perdas</strong> com operações maiores e mais arriscadas — e perdeu ainda mais</li>
+      <li><strong>Olhou para o gráfico</strong> sem entender o que os candlesticks estão tentando te dizer</li>
+      <li><strong>Comprou cursos teóricos</strong> que não mostraram como aplicar no mercado brasileiro real</li>
+    </ul>
+    <div class="insight">
+      <q>"A maioria dos traders conhece os padrões técnicos. O problema é que não conseguem executar quando o dinheiro real está em risco — e a emoção assume o controle."</q>
+      <cite>— Valmir F. Silva, após 9 anos de pesquisa no Mini Índice</cite>
+    </div>
+  </div>
+</section>
+<section class="author-section">
+  <div class="inner">
+    <div class="eyebrow">Quem é o Autor</div>
+    <div class="author-card">
+      <div class="author-name">Valmir F. Silva</div>
+      <div class="author-role">O Especulador do Mini Win Brasil · Pesquisador desde 2017</div>
+      <p class="author-bio">Valmir F. Silva é uma das figuras mais singulares no mercado de trading brasileiro. Sua formação multidisciplinar — Engenharia Mecânica, MBA em Gestão de Projetos e Pós-Graduação em Psicologia — é a base de um método que combina o rigor da ciência com a profundidade do comportamento humano. Em 9 anos de pesquisa ativa, navegou pelas maiores crises brasileiras — da Greve dos Caminhoneiros (2018) ao crash da pandemia (2020), crises políticas (2021) e instabilidade fiscal (2024–2026) — documentando cada padrão de candlestick com dados reais do Mini Índice.</p>
+      <div class="cred-grid">
+        <div class="cred"><strong>Formação Base</strong>Engenheiro Mecânico — rigor analítico e precisão na identificação de padrões</div>
+        <div class="cred"><strong>MBA</strong>Gestão de Projetos — visão estratégica, planejamento e controle de risco</div>
+        <div class="cred"><strong>Pós-Graduação</strong>Psicologia — comportamento emocional, decisão sob pressão e resiliência</div>
+        <div class="cred"><strong>Especializações</strong>Eng. Inspeção · Materiais · Qualidade · Segurança do Trabalho</div>
+        <div class="cred"><strong>9 Anos</strong>Pesquisa e backtesting real no WIN/WINFUT · 2017 a 2026</div>
+        <div class="cred"><strong>Método</strong>20% Técnica (13 padrões) + 80% Emocional (psicologia aplicada)</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="inner">
+    <div class="eyebrow">O que está incluído</div>
+    <h2 class="sec-title">Tudo o que você precisa<br><span class="gold">para operar com método</span></h2>
+    <div class="content-grid">
+      <div class="ccard cc-g"><div class="ccard-num">01</div><span class="ccard-icon">📊</span><div class="ccard-title">Os 13 Padrões Completos</div><div class="ccard-desc">Cada padrão com ilustração técnica, gatilho de entrada, stop loss técnico, alvo R/R 1:2, psicologia do movimento e dica de volume. Tudo aplicado ao WIN.</div></div>
+      <div class="ccard cc-n"><div class="ccard-num">02</div><span class="ccard-icon">🧠</span><div class="ccard-title">Os 80% Emocionais</div><div class="ccard-desc">Os 4 sentimentos que liquidam traders: Medo, Ganância, Desespero e Complacência. Com soluções baseadas em Psicologia do Comportamento e resiliência operacional.</div></div>
+      <div class="ccard cc-c"><div class="ccard-num">03</div><span class="ccard-icon">📈</span><div class="ccard-title">Análise Real 2023–2026</div><div class="ccard-desc">Gráficos reais do Mini Índice com análise mensal e semanal. Padrões identificados com trades reais documentados — entrada, stop, alvo e resultado.</div></div>
+      <div class="ccard cc-r"><div class="ccard-num">04</div><span class="ccard-icon">🛡️</span><div class="ccard-title">6 Regras de Ouro do Risco</div><div class="ccard-desc">Stop Loss Técnico, Regra dos 2%, Risk/Reward 1:2, Confirmação Sempre, Contexto é Tudo e Emocional Sob Controle. A base da sobrevivência no mercado.</div></div>
+      <div class="ccard cc-g"><div class="ccard-num">05</div><span class="ccard-icon">🔄</span><div class="ccard-title">Ciclo Psicológico do Mercado</div><div class="ccard-desc">Como identificar cada fase — Acumulação, Markup, Distribuição e Markdown — e qual padrão domina cada uma, com o estado emocional coletivo.</div></div>
+      <div class="ccard cc-n"><div class="ccard-num">06</div><span class="ccard-icon">✅</span><div class="ccard-title">Checklist Operacional</div><div class="ccard-desc">16 perguntas que você DEVE responder antes de cada operação. Elimina decisões impulsivas. O mesmo checklist que Valmir usa há 9 anos.</div></div>
+    </div>
+  </div>
+</section>
+<section class="patterns-section">
+  <div class="inner">
+    <div class="eyebrow">O Arsenal Completo</div>
+    <h2 class="sec-title"><span class="gold">13 padrões.</span><br>Taxa de sucesso comprovada.</h2>
+    <div class="pattern-row"><div class="pn">01</div><div class="pi"><div class="pname">Martelo</div><div class="pdesc">Reversão de alta em suporte · Sombra inferior 2× corpo · Touros assumem o controle</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct">75%</div></div>
+    <div class="pattern-row"><div class="pn">02</div><div class="pi"><div class="pname">Martelo Invertido</div><div class="pdesc">Tentativa de reversão · Sombra superior 2× corpo · Confirmação obrigatória</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct" style="color:var(--gold)">60%</div></div>
+    <div class="pattern-row"><div class="pn">03</div><div class="pi"><div class="pname">Estrela da Manhã</div><div class="pdesc">3 velas, 2 gaps · Reversão poderosa · O mais confiável dos 13</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct">80%</div></div>
+    <div class="pattern-row"><div class="pn">04</div><div class="pi"><div class="pname">Estrela da Noite</div><div class="pdesc">3 velas, 2 gaps · Reversão de baixa em topos</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct">75%</div></div>
+    <div class="pattern-row"><div class="pn">05</div><div class="pi"><div class="pname">Nuvem Negra</div><div class="pdesc">Pessimismo invade o otimismo · Vela vermelha invade 50% da verde</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct" style="color:var(--gold)">70%</div></div>
+    <div class="pattern-row"><div class="pn">06</div><div class="pi"><div class="pname">Doji</div><div class="pdesc">Indecisão extrema · Equilíbrio total · Aguarde confirmação</div></div><span class="pbadge neut">Neutro ↕</span><div class="ppct" style="color:var(--cyan)">65%</div></div>
+    <div class="pattern-row"><div class="pn">07</div><div class="pi"><div class="pname">Enforcado</div><div class="pdesc">Alerta no topo de tendência · Ursos mostram força</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct" style="color:var(--gold)">70%</div></div>
+    <div class="pattern-row"><div class="pn">08</div><div class="pi"><div class="pname">Engolfo de Alta</div><div class="pdesc">Força bruta compradora · Volume 3× obrigatório</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct">80%</div></div>
+    <div class="pattern-row"><div class="pn">09</div><div class="pi"><div class="pname">Engolfo de Baixa</div><div class="pdesc">Pânico vendedor em cascata · Volume 3× obrigatório</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct">75%</div></div>
+    <div class="pattern-row"><div class="pn">10</div><div class="pi"><div class="pname">Estrela Cadente</div><div class="pdesc">Sombra superior longa em topo · Rejeição de alta</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct" style="color:var(--cyan)">65%</div></div>
+    <div class="pattern-row"><div class="pn">11</div><div class="pi"><div class="pname">Harami Altista</div><div class="pdesc">Força vendedora se esgotando · Reversão tímida</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct" style="color:var(--cyan)">65%</div></div>
+    <div class="pattern-row"><div class="pn">12</div><div class="pi"><div class="pname">Harami Baixista</div><div class="pdesc">Fim da euforia compradora · Ursos aparecem</div></div><span class="pbadge bear">Baixa ↓</span><div class="ppct" style="color:var(--cyan)">65%</div></div>
+    <div class="pattern-row"><div class="pn">13</div><div class="pi"><div class="pname">Piercing Line</div><div class="pdesc">Touro invade território dos ursos · Reversão em fundos</div></div><span class="pbadge bull">Alta ↑</span><div class="ppct" style="color:var(--gold)">70%</div></div>
+  </div>
+</section>
+<div class="stats-row" style="background:#060610;">
+  <div class="stat"><div class="stat-n" style="color:var(--gold)">9</div><div class="stat-l">Anos de Pesquisa</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--neon)">13</div><div class="stat-l">Padrões</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--cyan)">80%</div><div class="stat-l">Fator Emocional</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--gold)">1:2</div><div class="stat-l">Risk/Reward</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--neon)">7</div><div class="stat-l">Dias Garantia</div></div>
+</div>
+<section class="testi-section">
+  <div class="inner">
+    <div class="eyebrow">Quem já aplicou o método</div>
+    <h2 class="sec-title">Resultados reais<br><span class="green">de traders reais</span></h2>
+    <div class="testi-grid">
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"Depois de 2 anos perdendo dinheiro, finalmente entendi o que estava errado: não tinha método. O checklist eliminou operações por impulso. Em 3 meses, minha consistência triplicou."</p><div class="tauthor">Rafael M.</div><div class="trole">Trader de Mini Índice · São Paulo, SP</div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"A profundidade da análise psicológica me impressionou. É entender por que você age errado quando o dinheiro real está em risco. Transformou minha forma de operar."</p><div class="tauthor">Fernanda C.</div><div class="trole">Engenheira e Trader · Belo Horizonte, MG</div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"A análise histórica 2023–2026 vale o e-book inteiro. Ver os padrões em dados reais do WIN — com trade documentado e resultado real — muda tudo."</p><div class="tauthor">Carlos A.</div><div class="trole">Trader Full Time · Rio de Janeiro, RJ</div></div>
+    </div>
+  </div>
+</section>
+<section class="guar-section">
+  <div class="inner">
+    <div class="guarantee">
+      <span class="guar-icon">🛡️</span>
+      <div class="guar-title">Garantia Total de 7 Dias</div>
+      <p class="guar-text">Se por qualquer motivo você não ficar 100% satisfeito com o e-book, basta enviar um e-mail em até 7 dias após a compra e devolvemos cada centavo — sem perguntas, sem burocracia. Risco zero para você.</p>
+    </div>
+  </div>
+</section>
+<section class="faq-section">
+  <div class="inner">
+    <div class="eyebrow">Perguntas Frequentes</div>
+    <h2 class="sec-title"><span class="gold">Tire suas dúvidas</span></h2>
+    <div class="faq-item"><div class="faq-q">Para quem é este e-book?</div><div class="faq-a">Para traders iniciantes que querem começar com método certo, e intermediários que operam mas não têm consistência. Conteúdo aplicado ao Mini Índice (WIN), mas funciona para qualquer ativo.</div></div>
+    <div class="faq-item"><div class="faq-q">Preciso ter experiência em trading?</div><div class="faq-a">Não. O material começa do zero e avança progressivamente. Qualquer pessoa que entenda o básico de mercado financeiro consegue acompanhar.</div></div>
+    <div class="faq-item"><div class="faq-q">Como recebo o e-book após a compra?</div><div class="faq-a">Imediatamente após o pagamento confirmado, você recebe um e-mail com o link para download do PDF em alta resolução. Acesso vitalício.</div></div>
+    <div class="faq-item"><div class="faq-q">O conteúdo é baseado em dados reais?</div><div class="faq-a">Sim. Toda a análise 2023–2026 usa dados reais do WIN, com trades documentados: gatilho, stop, alvo e resultado real.</div></div>
+    <div class="faq-item"><div class="faq-q">Funciona para day trade?</div><div class="faq-a">Os padrões funcionam em qualquer timeframe — de 5 minutos a gráfico mensal.</div></div>
+    <div class="faq-item"><div class="faq-q">Qual a diferença deste e-book para outros do mercado?</div><div class="faq-a">A maioria dos materiais ensina só a técnica. Valmir integra três dimensões únicas: precisão de Engenheiro Mecânico, estratégia de MBA em Gestão de Projetos e psicologia do comportamento. São 9 anos de pesquisa no mercado brasileiro real.</div></div>
+  </div>
+</section>
+<section class="final-section">
+  <div class="inner" style="text-align:center;">
+    <div class="urgency">⚡ OFERTA DE LANÇAMENTO — PREÇO ESPECIAL</div>
+    <h2 class="sec-title" style="text-align:center;">Pare de perder dinheiro<br><span class="gold">por falta de método.</span><br><span class="green">Comece agora.</span></h2>
+    <div class="price-box" style="margin:0 auto 28px;">
+      <div class="price-from">DE R$ 197,00</div>
+      <div class="price-main">R$ 97</div>
+      <div class="price-inst">ou 12x de R$ 9,42 sem juros</div>
+      <div class="price-guar">✓ Garantia 7 dias · Acesso imediato · PDF premium</div>
+    </div>
+    <a href="https://hotm.io/TIlv2xkD" class="cta-btn">✦ QUERO OS 13 CANDLESTICKS AGORA ✦</a>
+    <p class="cta-note">Pix · Cartão · Boleto · Parcelado · Hotmart Secure</p>
+    <div class="trust-row">
+      <div class="ti"><span>🔒</span>COMPRA<br>SEGURA</div>
+      <div class="ti"><span>📱</span>ACESSO<br>IMEDIATO</div>
+      <div class="ti"><span>🛡️</span>GARANTIA<br>7 DIAS</div>
+      <div class="ti"><span>♾️</span>ACESSO<br>VITALÍCIO</div>
+      <div class="ti"><span>📄</span>PDF ALTA<br>RESOLUÇÃO</div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p class="ft">© 2026 · VALMIR F. SILVA · TODOS OS DIREITOS RESERVADOS · HOTMART PRODUTOR VERIFICADO<br>
+  Este material é protegido por direitos autorais. Reprodução proibida sem autorização.<br>
+  Trading envolve risco de perda de capital. Resultados passados não garantem resultados futuros.</p>
+</footer>
+</body>
+</html>
